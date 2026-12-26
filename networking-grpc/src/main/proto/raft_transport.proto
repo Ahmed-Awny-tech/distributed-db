@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package ironvault.raft.v1;
+
+option java_multiple_files = true;
+option java_package = "com.example.ironvault.networking.proto";
+option java_outer_classname = "RaftTransportProtocol";
+
+message ClusterMembership {
+  repeated string voting_members = 1;
+  repeated string learners = 2;
+}
+
+message SnapshotDescriptor {
+  int64 last_included_index = 1;
+  int64 last_included_term = 2;
+  string snapshot_id = 3;
+  int64 size_bytes = 4;
+  ClusterMembership membership = 5;
+}
+
+message LogEntry {
+  int64 index = 1;
+  int64 term = 2;
+  bytes payload = 3;
+  string entry_kind = 4;
+}
+
+message RequestVoteRequest {
+  string candidate_id = 1;
+  int64 term = 2;
+  int64 last_log_index = 3;
+  int64 last_log_term = 4;
+}
+
+message RequestVoteResponse {
+  string responder_id = 1;
+  int64 term = 2;
+  bool vote_granted = 3;
+}
+
+message AppendEntriesRequest {
+  string leader_id = 1;
+  int64 term = 2;
+  int64 prev_log_index = 3;
+  int64 prev_log_term = 4;
+  repeated LogEntry entries = 5;
+  int64 leader_commit_index = 6;
+}
+
+message AppendEntriesResponse {
+  string responder_id = 1;
+  int64 term = 2;
+  bool success = 3;
+  int64 match_index = 4;
+  int64 reject_hint_index = 5;
+}
+
+message InstallSnapshotRequest {
+  string leader_id = 1;
+  int64 term = 2;
+  SnapshotDescriptor snapshot = 3;
+  int64 offset = 4;
+  bytes chunk_bytes = 5;
+  bool done = 6;
+}
+
+message InstallSnapshotResponse {
+  string responder_id = 1;
+  int64 term = 2;
+  bool accepted = 3;
+  int64 last_applied_index = 4;
+}
+
+service RaftTransportService {
+  rpc RequestVote(RequestVoteRequest) returns (RequestVoteResponse);
+  rpc AppendEntries(AppendEntriesRequest) returns (AppendEntriesResponse);
+  rpc InstallSnapshot(InstallSnapshotRequest) returns (InstallSnapshotResponse);
+}
+
