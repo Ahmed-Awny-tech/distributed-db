@@ -1,0 +1,36 @@
+# Java and Maven
+target/
+**/target/
+.mvn/timing.properties
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.tmp
+*.orig
+*.rej
+*.swp
+*.swo
+
+# IDEs and editors
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+
+# OS and local noise
+.DS_Store
+Thumbs.db
+hs_err_pid*
+replay_pid*
+
+# Generated and cache files
+.pytest_cache/
+.gradle/
+out/
+build/
