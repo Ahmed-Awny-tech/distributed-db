@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  ironvault-node-1:
+    image: eclipse-temurin:21-jre
+    container_name: ironvault-node-1
+    command: ["sh", "-c", "echo 'IronVault runtime pending implementation' && sleep infinity"]
+    ports:
+      - "8081:8080"
+      - "9091:9090"
+    environment:
+      IRONVAULT_NODE_ID: node-1
+      IRONVAULT_CLUSTER_SEEDS: node-1,node-2,node-3
+    networks:
+      - ironvault-net
+
+  ironvault-node-2:
+    image: eclipse-temurin:21-jre
+    container_name: ironvault-node-2
+    command: ["sh", "-c", "echo 'IronVault runtime pending implementation' && sleep infinity"]
+    ports:
+      - "8082:8080"
+      - "9092:9090"
+    environment:
+      IRONVAULT_NODE_ID: node-2
+      IRONVAULT_CLUSTER_SEEDS: node-1,node-2,node-3
+    networks:
+      - ironvault-net
+
+  ironvault-node-3:
+    image: eclipse-temurin:21-jre
+    container_name: ironvault-node-3
+    command: ["sh", "-c", "echo 'IronVault runtime pending implementation' && sleep infinity"]
+    ports:
+      - "8083:8080"
+      - "9093:9090"
+    environment:
+      IRONVAULT_NODE_ID: node-3
+      IRONVAULT_CLUSTER_SEEDS: node-1,node-2,node-3
+    networks:
+      - ironvault-net
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: ironvault-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    ports:
+      - "9094:9090"
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - ironvault-net
+
+networks:
+  ironvault-net:
+    driver: bridge
+

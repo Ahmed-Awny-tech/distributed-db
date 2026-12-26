@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "ironvault"
+    static_configs:
+      - targets:
+          - ironvault-node-1:9090
+          - ironvault-node-2:9090
+          - ironvault-node-3:9090
+
